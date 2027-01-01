@@ -8,9 +8,9 @@
     <link rel="icon" type="image/x-icon" href="./favicon.ico">
     <link rel="shortcut icon" href="./favicon.ico" />
     <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
-    <meta name="apple-mobile-web-app-title" content="2026" />
+    <meta name="apple-mobile-web-app-title" content="Помещики" />
     <link rel="manifest" href="./site.webmanifest" />
-    <title>2026</title>
+    <title>Помещики</title>
     <style>
         * {
             margin: 0;
@@ -31,19 +31,19 @@
 
         .container {
             width: 100%;
-            max-width: 1100px;
+            max-width: 1200px;
             position: relative;
             border: 1px solid #000000;
             background: #ffffff;
         }
 
-        /* Закрепление углов */
         .corner {
             position: absolute;
             width: 30px;
             height: 30px;
             border-style: solid;
             border-color: #000000;
+            z-index: 2;
         }
 
         .corner-tl {
@@ -71,16 +71,15 @@
         }
 
         .content {
-            padding: 70px 35px;
+            padding: 70px 35px 50px;
             display: flex;
             flex-direction: column;
             align-items: center;
             text-align: center;
         }
 
-        /* Время */
         .time-section {
-            margin-bottom: 60px;
+            margin-bottom: 45px;
             width: 100%;
         }
 
@@ -93,7 +92,7 @@
         }
 
         .time-display {
-            font-size: 6rem;
+            font-size: 5.4rem;
             font-weight: 500;
             line-height: 1;
             letter-spacing: -3px;
@@ -108,215 +107,146 @@
             color: #666666;
         }
 
-        /* Деньги — две главные суммы */
-        .money-row {
-            display: flex;
-            justify-content: center;
-            gap: 150px;
-            margin-bottom: 60px;
+        .apartments {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            width: 100%;
             border-top: 1px solid #000000;
             border-bottom: 1px solid #000000;
-            padding: 35px 0;
-            width: 100%;
         }
 
-        .money-item {
+        .apartment {
+            padding: 36px 28px 40px;
             text-align: center;
         }
 
-        .money-item-label {
+        .apartment + .apartment {
+            border-left: 1px solid #000000;
+        }
+
+        .apartment-kicker {
+            font-size: 12px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #666666;
+            margin-bottom: 10px;
+        }
+
+        .apartment-title {
+            font-size: 1.55rem;
+            font-weight: 600;
+            letter-spacing: -0.4px;
+            margin-bottom: 8px;
+        }
+
+        .apartment-meta {
+            font-size: 14px;
+            color: #666666;
+            margin-bottom: 28px;
+        }
+
+        .drip-label {
             font-size: 13px;
             letter-spacing: 3px;
             text-transform: uppercase;
-            margin-bottom: 12px;
             color: #666666;
+            margin-bottom: 10px;
         }
 
-        .money-item-amount {
-            font-size: 2.5rem;
+        .drip-amount {
+            font-size: 2.35rem;
             font-weight: 600;
             letter-spacing: -1px;
+            font-variant-numeric: tabular-nums;
+            margin-bottom: 28px;
         }
 
-        .money-item-amount small {
+        .drip-amount small {
             font-size: 1rem;
             font-weight: 300;
             color: #666666;
             margin-left: 5px;
         }
 
-        /* Статистика */
-        .stats-row {
-            display: flex;
-            justify-content: center;
-            gap: 80px;
-            margin-bottom: 70px;
-            font-size: 14px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            width: 100%;
+        .rates {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px 16px;
         }
 
-        .stat-item {
+        .rate-item {
             display: flex;
             flex-direction: column;
-            gap: 8px;
-            text-align: center;
+            gap: 6px;
         }
 
-        .stat-label {
-            color: #666666;
+        .rate-item.wide {
+            grid-column: 1 / -1;
+        }
+
+        .rate-label {
             font-size: 12px;
-        }
-
-        .stat-value {
-            font-size: 2rem;
-            font-weight: 500;
-        }
-
-        /* Диаграммы */
-        .charts-row {
-            display: flex;
-            justify-content: center;
-            gap: 100px;
-            margin-bottom: 70px;
-            width: 100%;
-            flex-wrap: wrap;
-        }
-
-        .chart-container {
-            text-align: center;
-        }
-
-        .chart {
-            width: 140px;
-            height: 140px;
-            border-radius: 50%;
-            margin-bottom: 20px;
-            position: relative;
-            background: transparent;
-        }
-
-        .chart-progress {
-            position: absolute;
-            width: calc(100%);
-            height: calc(100%);
-            border-radius: 50%;
-            border: 2px solid #000000;
-            clip: rect(0px, 150px, 150px, 0px);
-            transform: rotate(0deg);
-        }
-
-        .chart-label {
-            font-size: 14px;
-            letter-spacing: 3px;
+            letter-spacing: 1px;
             text-transform: uppercase;
             color: #666666;
-            margin-bottom: 8px;
         }
 
-        .chart-percent {
-            font-size: 2.2rem;
+        .rate-value {
+            font-size: 1.25rem;
             font-weight: 500;
-            line-height: 1.2;
-        }
-
-        /* Блок валют - новые стили */
-        .currency-row {
-            display: flex;
-            justify-content: center;
-            gap: 40px;
-            margin: 40px 0 60px 0;
-            width: 100%;
-            flex-wrap: wrap;
-        }
-
-        .currency-item {
-            background: #f5f5f5;
-            border-radius: 12px;
-            padding: 20px 40px;
-            min-width: 200px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-        }
-
-        .currency-label {
-            font-size: 14px;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            color: #666666;
-            margin-bottom: 8px;
-        }
-
-        .currency-value {
-            font-size: 2.5rem;
-            font-weight: 700;
-            color: #000000;
-        }
-
-        .currency-value small {
-            font-size: 1rem;
-            font-weight: 400;
-            color: #666666;
-            margin-left: 8px;
-        }
-
-        /* Итого с начала года - черный блок */
-        .total-year {
-            text-align: center;
-            border-top: 2px solid #000000;
-            padding-top: 35px;
-            width: 100%;
+            font-variant-numeric: tabular-nums;
         }
 
         .total-year.black-block {
             background: #000000;
             color: #ffffff;
             border-radius: 16px;
-            padding: 30px 20px;
-            margin: 20px 0;
-            border-top: none;
+            padding: 30px 24px 28px;
+            margin: 36px 0 10px;
+            width: 100%;
         }
 
         .total-year.black-block .total-year-label {
             color: rgba(255, 255, 255, 0.7);
             font-size: 14px;
             letter-spacing: 4px;
+            text-transform: uppercase;
             margin-bottom: 15px;
         }
 
         .total-year.black-block .total-year-amount {
-            font-size: 4rem;
+            font-size: 3.6rem;
             font-weight: 600;
             letter-spacing: -2px;
             color: #ffffff;
             line-height: 1.2;
-            margin-bottom: 15px;
+            margin-bottom: 24px;
+            font-variant-numeric: tabular-nums;
         }
 
-        .total-year.black-block .currency-row-small {
+        .total-rates {
             display: flex;
             justify-content: center;
-            gap: 30px;
+            gap: 28px;
             flex-wrap: wrap;
-            margin-top: 15px;
         }
 
-        .total-year.black-block .currency-small {
-            font-size: 1.8rem;
-            font-weight: 500;
-            color: #ffffff;
+        .total-rate {
+            min-width: 110px;
         }
 
-        .total-year.black-block .currency-small span {
-            font-size: 1rem;
-            font-weight: 400;
+        .total-rate .rate-label {
             color: rgba(255, 255, 255, 0.7);
-            margin-left: 5px;
+            margin-bottom: 6px;
         }
 
-        /* Подвал */
+        .total-rate .rate-value {
+            color: #ffffff;
+            font-size: 1.15rem;
+        }
+
         .footer {
-            margin-top: 40px;
+            margin-top: 28px;
             font-size: 10px;
             letter-spacing: 2px;
             text-transform: uppercase;
@@ -325,75 +255,42 @@
         }
 
         @media (max-width: 900px) {
-            .money-row {
-                gap: 60px;
-                flex-wrap: wrap;
-            }
-            
-            .stats-row {
-                gap: 30px;
-                flex-wrap: wrap;
-            }
-            
-            .stats-row .stat-item {
-                min-width: 120px;
-            }
-            
             .time-display {
                 font-size: 4rem;
             }
-            
-            .currency-row {
-                gap: 20px;
+
+            .apartments {
+                grid-template-columns: 1fr;
             }
-            
-            .currency-item {
-                padding: 15px 25px;
-                min-width: 150px;
+
+            .apartment + .apartment {
+                border-left: none;
+                border-top: 1px solid #000000;
             }
-            
+
+            .drip-amount {
+                font-size: 2rem;
+            }
+
             .total-year.black-block .total-year-amount {
-                font-size: 3rem;
-            }
-            
-            .total-year.black-block .currency-small {
-                font-size: 1.5rem;
+                font-size: 2.6rem;
             }
         }
 
         @media (max-width: 600px) {
             .content {
-                padding: 50px 20px;
+                padding: 50px 18px 36px;
             }
-            
-            .stats-row {
-                gap: 20px;
+
+            .time-display {
+                font-size: 3.2rem;
             }
-            
-            .stats-row .stat-item {
-                min-width: 100px;
+
+            .apartment {
+                padding: 28px 10px 32px;
             }
-            
-            .stat-value {
-                font-size: 1.5rem;
-            }
-            
-            .currency-row {
-                flex-direction: column;
-                align-items: center;
-                gap: 15px;
-            }
-            
-            .currency-item {
-                width: 100%;
-                max-width: 280px;
-            }
-            
-            .total-year.black-block .currency-row-small {
-                gap: 15px;
-            }
-            
-            .total-year.black-block .currency-small {
+
+            .apartment-title {
                 font-size: 1.3rem;
             }
         }
@@ -401,352 +298,203 @@
 </head>
 <body>
     <div class="container">
-        <!-- Угловые закрепы -->
         <div class="corner corner-tl"></div>
         <div class="corner corner-tr"></div>
         <div class="corner corner-bl"></div>
         <div class="corner corner-br"></div>
 
         <div class="content">
-            <!-- Время -->
             <div class="time-section">
                 <div class="time-label">текущее время</div>
-                <div class="time-display" id="currentTime">10:47:38</div>
-                <div class="date-display" id="currentDate">пятница, 20 февраля 2026</div>
+                <div class="time-display" id="currentTime">00:00:00</div>
+                <div class="date-display" id="currentDate">пятница, 1 января 2027</div>
             </div>
 
-            <!-- Сегодня / За месяц -->
-            <div class="money-row">
-                <div class="money-item">
-                    <div class="money-item-label">сегодня</div>
-                    <div class="money-item-amount" id="todayEarned">0 <small>₽</small></div>
-                </div>
-                <div class="money-item">
-                    <div class="money-item-label">за месяц</div>
-                    <div class="money-item-amount" id="monthEarned">0 <small>₽</small></div>
-                </div>
-            </div>
-
-            <!-- Валюты в отдельных блоках -->
-            <div class="currency-row">
-                <div class="currency-item">
-                    <div class="currency-label">доллар сша</div>
-                    <div class="currency-value" id="usdRate">— <small>₽</small></div>
-                </div>
-                <div class="currency-item">
-                    <div class="currency-label">евро</div>
-                    <div class="currency-value" id="eurRate">— <small>₽</small></div>
-                </div>
-            </div>
-
-            <!-- Статистика: Зарплата / Раб.дней / Ставка/день -->
-            <div class="stats-row">
-                <div class="stat-item">
-                    <span class="stat-label">ставка/секунда</span>
-                    <span class="stat-value" id="secRate">14 211 ₽</span>
-                </div>
-                <div class="stat-item">
-                    <span class="stat-label">ставка/минута</span>
-                    <span class="stat-value" id="minRate">14 211 ₽</span>
-                </div>
-                <div class="stat-item">
-                    <span class="stat-label">ставка/час</span>
-                    <span class="stat-value" id="hourRate">14 211 ₽</span>
-                </div>
-                <div class="stat-item">
-                    <span class="stat-label">ставка/день</span>
-                    <span class="stat-value" id="dayRate">14 211 ₽</span>
-                </div>
-                <div class="stat-item">
-                    <span class="stat-label">Прибыль</span>
-                    <span class="stat-value" id="monthlySalary">270 000 ₽</span>
-                </div>
-            </div>
-
-            <!-- Круговые диаграммы -->
-            <div class="charts-row">
-                <div class="chart-container">
-                    <div class="chart" id="dayChart">
-                        <svg width="140" height="140" viewBox="0 0 140 140" style="position: absolute; top: 0; left: 0; transform: rotate(-90deg);">
-                            <circle cx="70" cy="70" r="65" fill="none" stroke="#000000" stroke-width="2" stroke-dasharray="408.4" stroke-dashoffset="408.4" id="dayCircle"/>
-                        </svg>
+            <div class="apartments">
+                <article class="apartment" data-apartment="krasnoarmeyskaya">
+                    <div class="apartment-kicker">квартира</div>
+                    <h2 class="apartment-title">Красноармейская 41, кв. 45</h2>
+                    <div class="apartment-meta">с 7 июня 2026 · 25 000 ₽ / месяц</div>
+                    <div class="drip-label">накапало</div>
+                    <div class="drip-amount" id="leftTotal">0 <small>₽</small></div>
+                    <div class="rates">
+                        <div class="rate-item">
+                            <span class="rate-label">в минуту</span>
+                            <span class="rate-value" id="leftMin">0 ₽</span>
+                        </div>
+                        <div class="rate-item">
+                            <span class="rate-label">в час</span>
+                            <span class="rate-value" id="leftHour">0 ₽</span>
+                        </div>
+                        <div class="rate-item">
+                            <span class="rate-label">в день</span>
+                            <span class="rate-value" id="leftDay">0 ₽</span>
+                        </div>
+                        <div class="rate-item">
+                            <span class="rate-label">в месяц</span>
+                            <span class="rate-value" id="leftMonth">25 000 ₽</span>
+                        </div>
                     </div>
-                    <div class="chart-label">День</div>
-                    <div class="chart-percent" id="dayPercent">0%</div>
-                </div>
-                <div class="chart-container">
-                    <div class="chart" id="monthChart">
-                        <svg width="140" height="140" viewBox="0 0 140 140" style="position: absolute; top: 0; left: 0; transform: rotate(-90deg);">
-                            <circle cx="70" cy="70" r="65" fill="none" stroke="#000000" stroke-width="2" stroke-dasharray="408.4" stroke-dashoffset="408.4" id="monthCircle"/>
-                        </svg>
+                </article>
+
+                <article class="apartment" data-apartment="kirova">
+                    <div class="apartment-kicker">квартира</div>
+                    <h2 class="apartment-title">Кирова 16, кв. 47</h2>
+                    <div class="apartment-meta">с 28 ноября 2026 · 25 000 ₽ / месяц</div>
+                    <div class="drip-label">накапало</div>
+                    <div class="drip-amount" id="rightTotal">0 <small>₽</small></div>
+                    <div class="rates">
+                        <div class="rate-item">
+                            <span class="rate-label">в минуту</span>
+                            <span class="rate-value" id="rightMin">0 ₽</span>
+                        </div>
+                        <div class="rate-item">
+                            <span class="rate-label">в час</span>
+                            <span class="rate-value" id="rightHour">0 ₽</span>
+                        </div>
+                        <div class="rate-item">
+                            <span class="rate-label">в день</span>
+                            <span class="rate-value" id="rightDay">0 ₽</span>
+                        </div>
+                        <div class="rate-item">
+                            <span class="rate-label">в месяц</span>
+                            <span class="rate-value" id="rightMonth">25 000 ₽</span>
+                        </div>
                     </div>
-                    <div class="chart-label">Месяц</div>
-                    <div class="chart-percent" id="monthPercent">0%</div>
-                </div>
-                <div class="chart-container">
-                    <div class="chart" id="yearChart">
-                        <svg width="140" height="140" viewBox="0 0 140 140" style="position: absolute; top: 0; left: 0; transform: rotate(-90deg);">
-                            <circle cx="70" cy="70" r="65" fill="none" stroke="#000000" stroke-width="2" stroke-dasharray="408.4" stroke-dashoffset="408.4" id="yearCircle"/>
-                        </svg>
-                    </div>
-                    <div class="chart-label">Год</div>
-                    <div class="chart-percent" id="yearPercent">0%</div>
-                </div>
+                </article>
             </div>
 
-            <!-- Заработано с 1 января - черный блок с валютами -->
             <div class="total-year black-block">
-                <div class="total-year-label">заработано в 2026</div>
-                <div class="total-year-amount" id="yearEarnedRub">0 ₽</div>
-                <div class="currency-row-small" id="yearEarnedCurrency">
-                    <div class="currency-small" id="yearEarnedUsd">0 <span>$</span></div>
-                    <div class="currency-small" id="yearEarnedEur">0 <span>€</span></div>
+                <div class="total-year-label">суммарно накапало</div>
+                <div class="total-year-amount" id="sumTotal">0 ₽</div>
+                <div class="total-rates">
+                    <div class="total-rate">
+                        <div class="rate-label">в минуту</div>
+                        <div class="rate-value" id="sumMin">0 ₽</div>
+                    </div>
+                    <div class="total-rate">
+                        <div class="rate-label">в час</div>
+                        <div class="rate-value" id="sumHour">0 ₽</div>
+                    </div>
+                    <div class="total-rate">
+                        <div class="rate-label">в день</div>
+                        <div class="rate-value" id="sumDay">0 ₽</div>
+                    </div>
+                    <div class="total-rate">
+                        <div class="rate-label">в месяц</div>
+                        <div class="rate-value" id="sumMonth">50 000 ₽</div>
+                    </div>
                 </div>
             </div>
 
-            <!-- Подвал -->
             <div class="footer">
-                <span id="workStatus">рабочий день</span> · обновление каждую секунду
+                аренда капает · обновление каждую секунду
             </div>
         </div>
     </div>
 
     <script>
-        let USD = 90.5; // Значения по умолчанию
-        let EUR = 98.2;
-        
-        // Загрузка курсов валют
-        fetch('https://api.exchangerate-api.com/v4/latest/USD')
-            .then(response => response.json())
-            .then(data => {
-                if (data.rates && data.rates.RUB) {
-                    USD = data.rates.RUB;
-                    updateCurrencyDisplay();
-                }
-                return fetch('https://api.exchangerate-api.com/v4/latest/EUR');
-            })
-            .then(res => res.json())
-            .then(eurData => {
-                if (eurData.rates && eurData.rates.RUB) {
-                    EUR = eurData.rates.RUB;
-                    updateCurrencyDisplay();
-                }
-            })
-            .catch(error => {
-                console.error('Ошибка загрузки курсов валют:', error);
-                // Используем значения по умолчанию
-                updateCurrencyDisplay();
-            });
-
-        // Константы
-        const MONTHLY_SALARY = 270000; // 270 000 рублей в месяц
-
-        // Функция для получения количества секунд в текущем месяце
-        function getSecondsInCurrentMonth() {
-            const now = new Date();
-            const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1);
-            const startOfNextMonth = new Date(now.getFullYear(), now.getMonth() + 1, 1);
-            return Math.floor((startOfNextMonth - startOfMonth) / 1000);
-        }
-
-        // Функция для получения количества секунд в текущем году
-        function getSecondsInCurrentYear() {
-            const now = new Date();
-            const startOfYear = new Date(now.getFullYear(), 0, 1);
-            const startOfNextYear = new Date(now.getFullYear() + 1, 0, 1);
-            return Math.floor((startOfNextYear - startOfYear) / 1000);
-        }
-
-        // Функция для получения количества дней в текущем месяце
-        function getDaysInCurrentMonth() {
-            const now = new Date();
-            return new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
-        }
-
-        // Расчет ставок
-        const SECONDS_IN_CURRENT_MONTH = getSecondsInCurrentMonth();
-        const MINUTES_IN_CURRENT_MONTH = SECONDS_IN_CURRENT_MONTH / 60;
-        const HOURS_IN_CURRENT_MONTH = MINUTES_IN_CURRENT_MONTH / 60;
-        const DAYS_IN_CURRENT_MONTH = getDaysInCurrentMonth();
-
-        // Стоимость единиц времени
-        const SECOND_RATE = MONTHLY_SALARY / SECONDS_IN_CURRENT_MONTH;
-        const MINUTE_RATE = SECOND_RATE * 60;
-        const HOUR_RATE = MINUTE_RATE * 60;
-        const DAY_RATE = MONTHLY_SALARY / DAYS_IN_CURRENT_MONTH;
-
-        // Длина окружности для круга радиусом 65: 2 * π * 65 ≈ 408.4
-        const CIRCLE_LENGTH = 2 * Math.PI * 65;
-
-        function formatMoney(amount) {
-            return Math.floor(amount).toLocaleString('ru-RU');
-        }
-
-        function formatMoneyDecimal(amount) {
-            return amount.toFixed(2).toLocaleString('ru-RU');
-        }
+        const APARTMENTS = [
+            {
+                id: 'left',
+                start: new Date(2026, 5, 7, 0, 0, 0, 0),
+                monthly: 25000
+            },
+            {
+                id: 'right',
+                start: new Date(2026, 10, 28, 0, 0, 0, 0),
+                monthly: 25000
+            }
+        ];
 
         function formatDate(date) {
             const months = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня',
                             'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
-            const days = ['воскресенье', 'понедельник', 'вторник', 'среда', 
+            const days = ['воскресенье', 'понедельник', 'вторник', 'среда',
                             'четверг', 'пятница', 'суббота'];
-            
             return `${days[date.getDay()]}, ${date.getDate()} ${months[date.getMonth()]} ${date.getFullYear()}`;
         }
 
-        function calculateDayEarned() {
-            const now = new Date();
-            const startOfDay = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-            const secondsPassed = Math.floor((now - startOfDay) / 1000);
-            return secondsPassed * SECOND_RATE;
+        function formatMoney(amount, digits) {
+            return amount.toLocaleString('ru-RU', {
+                minimumFractionDigits: digits,
+                maximumFractionDigits: digits
+            });
         }
 
-        function calculateMonthEarned() {
-            const now = new Date();
+        function addMonthsKeepDay(start, monthsToAdd) {
+            const result = new Date(start.getFullYear(), start.getMonth() + monthsToAdd, 1,
+                start.getHours(), start.getMinutes(), start.getSeconds(), start.getMilliseconds());
+            const lastDay = new Date(result.getFullYear(), result.getMonth() + 1, 0).getDate();
+            result.setDate(Math.min(start.getDate(), lastDay));
+            return result;
+        }
+
+        function getSecondsInCurrentMonth(now) {
             const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1);
-            const secondsPassed = Math.floor((now - startOfMonth) / 1000);
-            return secondsPassed * SECOND_RATE;
+            const startOfNextMonth = new Date(now.getFullYear(), now.getMonth() + 1, 1);
+            return (startOfNextMonth - startOfMonth) / 1000;
         }
 
-        function calculateYearEarned() {
-            const now = new Date();
-            let totalEarned = 0;
-            
-            // Суммируем за прошлые месяцы
-            for (let month = 0; month < now.getMonth(); month++) {
-                totalEarned += MONTHLY_SALARY; // Полная зарплата за прошлые месяцы
-            }
-            
-            // Добавляем текущий месяц
-            const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1);
-            const secondsPassed = Math.floor((now - startOfMonth) / 1000);
-            totalEarned += secondsPassed * SECOND_RATE;
-            
-            return totalEarned;
-        }
-
-        function calculateDayProgress() {
-            const now = new Date();
-            const startOfDay = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-            const endOfDay = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
-            const totalDayMs = endOfDay - startOfDay;
-            const passedMs = now - startOfDay;
-            return (passedMs / totalDayMs) * 100;
-        }
-
-        function calculateMonthProgress() {
-            const now = new Date();
-            const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1);
-            const endOfMonth = new Date(now.getFullYear(), now.getMonth() + 1, 1);
-            const totalMonthMs = endOfMonth - startOfMonth;
-            const passedMs = now - startOfMonth;
-            return (passedMs / totalMonthMs) * 100;
-        }
-
-        function calculateYearProgress() {
-            const now = new Date();
-            const startOfYear = new Date(now.getFullYear(), 0, 1);
-            const endOfYear = new Date(now.getFullYear() + 1, 0, 1);
-            const totalYearMs = endOfYear - startOfYear;
-            const passedMs = now - startOfYear;
-            return (passedMs / totalYearMs) * 100;
-        }
-
-        function updateRates() {
-            // Обновляем ставки при смене месяца
-            const daysInMonth = getDaysInCurrentMonth();
-            const secondsInMonth = daysInMonth * 24 * 60 * 60;
-            
-            // Обновляем глобальные переменные
-            window.SECOND_RATE = MONTHLY_SALARY / secondsInMonth;
-            window.MINUTE_RATE = window.SECOND_RATE * 60;
-            window.HOUR_RATE = window.MINUTE_RATE * 60;
-            window.DAY_RATE = MONTHLY_SALARY / daysInMonth;
-            
+        function getRates(monthly, now) {
+            const secondsInMonth = getSecondsInCurrentMonth(now);
+            const second = monthly / secondsInMonth;
             return {
-                second: window.SECOND_RATE,
-                minute: window.MINUTE_RATE,
-                hour: window.HOUR_RATE,
-                day: window.DAY_RATE,
-                daysInMonth: daysInMonth
+                second,
+                minute: second * 60,
+                hour: second * 3600,
+                day: second * 86400,
+                month: monthly
             };
         }
 
-        function updateCurrencyDisplay() {
-            document.getElementById('usdRate').innerHTML = `${Math.round(USD).toLocaleString('ru-RU')} <small>₽</small>`;
-            document.getElementById('eurRate').innerHTML = `${Math.round(EUR).toLocaleString('ru-RU')} <small>₽</small>`;
+        function calculateAccumulated(start, monthly, now) {
+            if (now < start) return 0;
+
+            let payments = 0;
+            while (addMonthsKeepDay(start, payments) <= now) {
+                payments += 1;
+            }
+
+            return payments * monthly;
+        }
+
+        function setMoney(id, amount, digits) {
+            document.getElementById(id).innerHTML = `${formatMoney(amount, digits)} <small>₽</small>`;
         }
 
         function updateDisplay() {
             const now = new Date();
-            
-            // Обновляем ставки в начале каждого месяца
-            const rates = updateRates();
-            
-            // Расчет заработка за разные периоды
-            const dayEarned = calculateDayEarned();
-            const monthEarned = calculateMonthEarned();
-            const yearEarned = calculateYearEarned();
-            
-            // Прогресс за разные периоды
-            const dayProgress = calculateDayProgress();
-            const monthProgress = calculateMonthProgress();
-            const yearProgress = calculateYearProgress();
-            
-            // Время
-            document.getElementById('currentTime').textContent = 
+
+            document.getElementById('currentTime').textContent =
                 now.toLocaleTimeString('ru-RU', { hour12: false });
             document.getElementById('currentDate').textContent = formatDate(now);
-            
-            // Деньги
-            document.getElementById('todayEarned').textContent = 
-                formatMoney(dayEarned);
-            document.getElementById('monthEarned').textContent = 
-                formatMoney(monthEarned);
-            
-            // Итого в рублях, долларах и евро
-            document.getElementById('yearEarnedRub').textContent = 
-                formatMoney(yearEarned) + ' ₽';
-            
-            if (USD && EUR) {
-                document.getElementById('yearEarnedUsd').innerHTML = 
-                    Math.floor(yearEarned / USD).toLocaleString('ru-RU') + ' <span>$</span>';
-                document.getElementById('yearEarnedEur').innerHTML = 
-                    Math.floor(yearEarned / EUR).toLocaleString('ru-RU') + ' <span>€</span>';
-            }
-            
-            // Статистика с подробными ставками
-            document.getElementById('monthlySalary').innerHTML = 
-                MONTHLY_SALARY.toLocaleString('ru-RU') + ' ₽';
-            
-            document.getElementById('dayRate').innerHTML = 
-                formatMoney(rates.day) + ' ₽';
 
-            document.getElementById('hourRate').innerHTML = 
-                formatMoneyDecimal(rates.hour) + ' ₽';
+            let sumAccumulated = 0;
+            let sumMonthly = 0;
 
-            document.getElementById('minRate').innerHTML = 
-                formatMoneyDecimal(rates.minute) + ' ₽';
+            APARTMENTS.forEach((apartment) => {
+                const rates = getRates(apartment.monthly, now);
+                const accumulated = calculateAccumulated(apartment.start, apartment.monthly, now);
 
-            document.getElementById('secRate').innerHTML = 
-                formatMoneyDecimal(rates.second) + ' ₽';
-            
-            // Круговые диаграммы
-            const dayOffset = CIRCLE_LENGTH - (dayProgress / 100) * CIRCLE_LENGTH;
-            document.getElementById('dayCircle').style.strokeDashoffset = dayOffset;
-            document.getElementById('dayPercent').textContent = Math.round(dayProgress) + '%';
-            
-            const monthOffset = CIRCLE_LENGTH - (monthProgress / 100) * CIRCLE_LENGTH;
-            document.getElementById('monthCircle').style.strokeDashoffset = monthOffset;
-            document.getElementById('monthPercent').textContent = Math.round(monthProgress) + '%';
-            
-            const yearOffset = CIRCLE_LENGTH - (yearProgress / 100) * CIRCLE_LENGTH;
-            document.getElementById('yearCircle').style.strokeDashoffset = yearOffset;
-            document.getElementById('yearPercent').textContent = Math.round(yearProgress) + '%';
+                setMoney(`${apartment.id}Total`, accumulated, 0);
+                document.getElementById(`${apartment.id}Min`).textContent = `${formatMoney(rates.minute, 2)} ₽`;
+                document.getElementById(`${apartment.id}Hour`).textContent = `${formatMoney(rates.hour, 2)} ₽`;
+                document.getElementById(`${apartment.id}Day`).textContent = `${formatMoney(rates.day, 2)} ₽`;
+                document.getElementById(`${apartment.id}Month`).textContent = `${formatMoney(rates.month, 0)} ₽`;
+
+                sumAccumulated += accumulated;
+                sumMonthly += apartment.monthly;
+            });
+
+            const sumRates = getRates(sumMonthly, now);
+            document.getElementById('sumTotal').textContent = `${formatMoney(sumAccumulated, 0)} ₽`;
+            document.getElementById('sumMin').textContent = `${formatMoney(sumRates.minute, 2)} ₽`;
+            document.getElementById('sumHour').textContent = `${formatMoney(sumRates.hour, 2)} ₽`;
+            document.getElementById('sumDay').textContent = `${formatMoney(sumRates.day, 2)} ₽`;
+            document.getElementById('sumMonth').textContent = `${formatMoney(sumRates.month, 0)} ₽`;
         }
 
-        // Обновляем каждую секунду
         updateDisplay();
         setInterval(updateDisplay, 1000);
     </script>
