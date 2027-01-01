@@ -142,6 +142,12 @@
         .apartment-meta {
             font-size: 14px;
             color: #666666;
+            margin-bottom: 8px;
+        }
+
+        .apartment-tenure {
+            font-size: 14px;
+            color: #000000;
             margin-bottom: 28px;
         }
 
@@ -315,6 +321,7 @@
                     <div class="apartment-kicker">квартира</div>
                     <h2 class="apartment-title">Красноармейская 41, кв. 45</h2>
                     <div class="apartment-meta">с 7 июня 2026 · 25 000 ₽ / месяц</div>
+                    <div class="apartment-tenure" id="leftTenure">сдаётся 6 месяцев</div>
                     <div class="drip-label">накапало</div>
                     <div class="drip-amount" id="leftTotal">0 <small>₽</small></div>
                     <div class="rates">
@@ -341,6 +348,7 @@
                     <div class="apartment-kicker">квартира</div>
                     <h2 class="apartment-title">Кирова 16, кв. 47</h2>
                     <div class="apartment-meta">с 28 ноября 2026 · 25 000 ₽ / месяц</div>
+                    <div class="apartment-tenure" id="rightTenure">сдаётся 1 месяц</div>
                     <div class="drip-label">накапало</div>
                     <div class="drip-amount" id="rightTotal">0 <small>₽</small></div>
                     <div class="rates">
@@ -407,12 +415,37 @@
             }
         ];
 
+        const MONTHS_GENITIVE = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня',
+                        'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
+
         function formatDate(date) {
-            const months = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня',
-                            'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
             const days = ['воскресенье', 'понедельник', 'вторник', 'среда',
                             'четверг', 'пятница', 'суббота'];
-            return `${days[date.getDay()]}, ${date.getDate()} ${months[date.getMonth()]} ${date.getFullYear()}`;
+            return `${days[date.getDay()]}, ${date.getDate()} ${MONTHS_GENITIVE[date.getMonth()]} ${date.getFullYear()}`;
+        }
+
+        function getMonthsRented(start, now) {
+            if (now < start) return 0;
+
+            let months = (now.getFullYear() - start.getFullYear()) * 12
+                + (now.getMonth() - start.getMonth());
+            const anniversary = addMonthsKeepDay(start, months);
+            if (now < anniversary) months -= 1;
+            return Math.max(0, months);
+        }
+
+        function formatMonthsRented(months) {
+            if (months <= 0) return 'сдаётся меньше месяца';
+
+            const n10 = months % 10;
+            const n100 = months % 100;
+            let word = 'месяцев';
+            if (n100 < 11 || n100 > 14) {
+                if (n10 === 1) word = 'месяц';
+                else if (n10 >= 2 && n10 <= 4) word = 'месяца';
+            }
+
+            return `сдаётся ${months} ${word}`;
         }
 
         function formatMoney(amount, digits) {
@@ -477,6 +510,8 @@
                 const rates = getRates(apartment.monthly, now);
                 const accumulated = calculateAccumulated(apartment.start, apartment.monthly, now);
 
+                document.getElementById(`${apartment.id}Tenure`).textContent =
+                    formatMonthsRented(getMonthsRented(apartment.start, now));
                 setMoney(`${apartment.id}Total`, accumulated, 0);
                 document.getElementById(`${apartment.id}Min`).textContent = `${formatMoney(rates.minute, 2)} ₽`;
                 document.getElementById(`${apartment.id}Hour`).textContent = `${formatMoney(rates.hour, 2)} ₽`;
