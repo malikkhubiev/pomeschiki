@@ -344,7 +344,7 @@
                     <div class="apartment-meta">с 7 июня 2026 · 25 000 ₽ / месяц</div>
                     <div class="apartment-tenure" id="leftTenure">Сдаётся 6 месяцев 25 дней</div>
                     <div class="drip-label">накапало</div>
-                    <div class="drip-amount" id="leftTotal">0 <small>₽</small></div>
+                    <div class="drip-amount" id="leftTotal">0,00 <small>₽</small></div>
                     <div class="rates">
                         <div class="rate-item">
                             <span class="rate-label">в минуту</span>
@@ -371,7 +371,7 @@
                     <div class="apartment-meta">с 28 ноября 2026 · 25 000 ₽ / месяц</div>
                     <div class="apartment-tenure" id="rightTenure">Сдаётся 1 месяц 4 дня</div>
                     <div class="drip-label">накапало</div>
-                    <div class="drip-amount" id="rightTotal">0 <small>₽</small></div>
+                    <div class="drip-amount" id="rightTotal">0,00 <small>₽</small></div>
                     <div class="rates">
                         <div class="rate-item">
                             <span class="rate-label">в минуту</span>
@@ -395,7 +395,7 @@
 
             <div class="total-year black-block">
                 <div class="total-year-label">суммарно накапало</div>
-                <div class="total-year-amount" id="sumTotal">0 ₽</div>
+                <div class="total-year-amount" id="sumTotal">0,00 ₽</div>
                 <div class="total-rates">
                     <div class="total-rate">
                         <div class="rate-label">в минуту</div>
@@ -523,12 +523,18 @@
         function calculateAccumulated(start, monthly, now) {
             if (now < start) return 0;
 
+            // При заезде платят за следующий месяц, дальше — в ту же дату каждого месяца.
             let payments = 0;
             while (addMonthsKeepDay(start, payments) <= now) {
                 payments += 1;
             }
 
-            return payments * monthly;
+            const periodStart = addMonthsKeepDay(start, payments - 1);
+            const periodEnd = addMonthsKeepDay(start, payments);
+            const span = periodEnd - periodStart;
+            const fraction = span > 0 ? (now - periodStart) / span : 0;
+
+            return payments * monthly + monthly * Math.min(1, Math.max(0, fraction));
         }
 
         function setMoney(id, amount, digits) {
@@ -551,7 +557,7 @@
 
                 document.getElementById(`${apartment.id}Tenure`).textContent =
                     formatTenure(apartment.start, now);
-                setMoney(`${apartment.id}Total`, accumulated, 0);
+                setMoney(`${apartment.id}Total`, accumulated, 2);
                 document.getElementById(`${apartment.id}Min`).textContent = `${formatMoney(rates.minute, 2)} ₽`;
                 document.getElementById(`${apartment.id}Hour`).textContent = `${formatMoney(rates.hour, 2)} ₽`;
                 document.getElementById(`${apartment.id}Day`).textContent = `${formatMoney(rates.day, 2)} ₽`;
@@ -562,7 +568,7 @@
             });
 
             const sumRates = getRates(sumMonthly, now);
-            document.getElementById('sumTotal').textContent = `${formatMoney(sumAccumulated, 0)} ₽`;
+            document.getElementById('sumTotal').textContent = `${formatMoney(sumAccumulated, 2)} ₽`;
             document.getElementById('sumMin').textContent = `${formatMoney(sumRates.minute, 2)} ₽`;
             document.getElementById('sumHour').textContent = `${formatMoney(sumRates.hour, 2)} ₽`;
             document.getElementById('sumDay').textContent = `${formatMoney(sumRates.day, 2)} ₽`;
